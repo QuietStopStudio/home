@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Stop Studio</title>
+<meta name="description" content="Quiet Stop Studio makes small, calm mobile games for the quiet stops in your day: the bus stop, the boarding gate, the kettle, the minutes between meetings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef2ee;
+    --paper-deep: #e1e8e3;
+    --ink: #1d3142;
+    --ink-soft: #4a5d6b;
+    --enamel: #2f6f62;
+    --enamel-ink: #ffffff;
+    --lamp: #f2c14e;
+    --fog: #c9d6d3;
+    --line: #b7c6c1;
+    --night: #172838;
+    --night-2: #24425a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #142230;
+      --paper-deep: #1a2b3b;
+      --ink: #e4ece8;
+      --ink-soft: #a9bab6;
+      --enamel: #5fa894;
+      --enamel-ink: #0f1d29;
+      --fog: #2c3f4e;
+      --line: #36495a;
+      --night: #0e1a26;
+      --night-2: #1b3348;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #142230;
+    --paper-deep: #1a2b3b;
+    --ink: #e4ece8;
+    --ink-soft: #a9bab6;
+    --enamel: #5fa894;
+    --enamel-ink: #0f1d29;
+    --fog: #2c3f4e;
+    --line: #36495a;
+    --night: #0e1a26;
+    --night-2: #1b3348;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Overpass", "Highway Gothic", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  a { color: var(--enamel); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
+  @media (min-width: 40rem) { .wrap { padding: 0 2rem; } }
+
+  /* Hero: the one bold moment, a stop at dusk */
+  .hero {
+    background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 78%, var(--night-2) 100%);
+    color: #e9f0ec;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .hero-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem; padding-top: 3rem; }
+  }
+  .hero-copy { padding-bottom: 1rem; }
+  @media (min-width: 56rem) { .hero-copy { padding-bottom: 9.5rem; } }
+  .hero h1 {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 5.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 .studio { color: var(--lamp); font-weight: 300; font-style: italic; letter-spacing: -0.01em; }
+  .hero p {
+    margin: 1.4rem 0 0;
+    max-width: 30rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #c8d6d1;
+  }
+  .scene { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .steam { fill: none; stroke: #e9f0ec; stroke-width: 2.5; stroke-linecap: round; opacity: 0; animation: rise 4.2s ease-in-out infinite; }
+  .steam.s2 { animation-delay: 1.4s; }
+  .steam.s3 { animation-delay: 2.8s; }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(6px); }
+    30% { opacity: 0.55; }
+    100% { opacity: 0; transform: translateY(-16px); }
+  }
+  .fish { animation: swim 7s ease-in-out infinite; }
+  @keyframes swim {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(14px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam, .fish { animation: none; }
+    .steam { opacity: 0.4; }
+  }
+
+  section { padding: 4rem 0; }
+  @media (min-width: 40rem) { section { padding: 5.5rem 0; } }
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .lede { margin: 0; max-width: 36rem; color: var(--ink-soft); font-size: 1.15rem; }
+
+  /* The name, word by word, as three stop plates */
+  .words { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  @media (min-width: 48rem) { .words { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .word { display: grid; grid-template-columns: 4.25rem 1fr; gap: 1rem; align-items: start; align-content: start; }
+  @media (min-width: 48rem) { .word { grid-template-columns: 1fr; } }
+  .plate {
+    width: 4.25rem; height: 4.25rem;
+    border-radius: 50%;
+    background: var(--enamel);
+    color: var(--enamel-ink);
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 6px var(--enamel);
+  }
+  .plate svg { width: 2rem; height: 2rem; }
+  .word h3 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+  .word p { margin: 0.35rem 0 0; max-width: 22rem; }
+
+  /* A day of quiet stops: a route map */
+  .day { background: var(--paper-deep); }
+  .route {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .route li { position: relative; padding-left: 2.6rem; }
+  .route li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.1rem;
+    z-index: 1;
+    width: 1.1rem; height: 1.1rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 4px solid var(--enamel);
+  }
+  /* The line from each stop to the next one */
+  .route li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.55rem - 3px);
+    top: 0.65rem;
+    bottom: calc(-1.75rem - 0.65rem);
+    width: 6px;
+    background: var(--enamel);
+  }
+  .route time { display: block; font-weight: 800; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .route .place { display: block; font-size: 1.05rem; }
+  .route .mins { display: inline-block; margin-top: 0.35rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--lamp); color: #1d3142; font-weight: 700; font-size: 0.9rem; }
+  @media (min-width: 56rem) {
+    .route { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+    .route li { padding-left: 0; padding-top: 2.4rem; }
+    .route li::before { top: 0; }
+    .route li:not(:last-child)::after {
+      left: 0.55rem; top: calc(0.55rem - 3px); bottom: auto;
+      width: calc(100% + 1rem); height: 6px;
+    }
+  }
+  .route-note { margin: 2.5rem 0 0; max-width: 36rem; font-size: 1.15rem; }
+  .route-note strong { font-weight: 800; }
+
+  /* House rules */
+  .rules {
+    list-style: none; margin: 2.75rem 0 0; padding: 0;
+    display: grid; gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+  @media (min-width: 48rem) { .rules { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+  .rules li {
+    display: grid; grid-template-columns: 1.75rem 1fr; gap: 0.75rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rules svg { width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; color: var(--enamel); }
+  .rules b { display: block; font-weight: 800; }
+  .rules span { color: var(--ink-soft); }
+
+  /* On the shelf */
+  .shelf { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 48rem) { .shelf { grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; } }
+  .shelf li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: start; }
+  .shelf .thumb { width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; background: var(--night-2); display: grid; place-items: center; }
+  .shelf .thumb svg { width: 3.25rem; height: 3.25rem; }
+  .shelf h3 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+  .shelf p { margin: 0.2rem 0 0; }
+  .status { display: inline-block; margin-top: 0.4rem; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+  .status.live { color: var(--enamel); }
+  .status::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.4rem; background: currentColor; vertical-align: 0.05em; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--ink-soft); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+  footer strong { color: var(--ink); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span>Quiet</span><span>Stop</span><span class="studio">Studio</span></h1>
+      <p>Small, calm games for the quiet stops in your day: the bus stop, the boarding gate, the kettle, the five minutes between meetings.</p>
+    </div>
+
+    <svg class="scene" viewBox="24 64 600 376" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">A bus stop at dusk. A cup of coffee steams on the bench beside a phone showing a tiny aquarium, under a round sign that reads Quiet Stop.</title>
+      <defs>
+        <radialGradient id="glow" cx="0.5" cy="0" r="1">
+          <stop offset="0" stop-color="#f2c14e" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#f2c14e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9fc4cf" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="#9fc4cf" stop-opacity="0.08"/>
+        </linearGradient>
+        <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9edceb"/>
+          <stop offset="1" stop-color="#2a7fa3"/>
+        </linearGradient>
+        <clipPath id="screen"><rect x="397" y="268" width="40" height="64" rx="5"/></clipPath>
+      </defs>
+
+      <!-- stars -->
+      <g fill="#e9f0ec">
+        <circle cx="70" cy="40" r="1.6" opacity="0.7"/>
+        <circle cx="160" cy="88" r="1.2" opacity="0.5"/>
+        <circle cx="300" cy="30" r="1.4" opacity="0.6"/>
+        <circle cx="520" cy="60" r="1.8" opacity="0.7"/>
+        <circle cx="600" cy="120" r="1.2" opacity="0.5"/>
+        <circle cx="430" cy="22" r="1.1" opacity="0.5"/>
+      </g>
+
+      <!-- distant hills and a far-off bus -->
+      <path d="M-1400 318 L0 330 C 120 300, 220 318, 330 304 S 540 296, 640 312 L2000 318 L2000 380 L-1400 380 Z" fill="#1d3a50"/>
+      <g transform="translate(36 312)">
+        <rect width="62" height="22" rx="5" fill="#2f4f66"/>
+        <g fill="#f2c14e" opacity="0.85">
+          <rect x="6" y="5" width="9" height="7" rx="1.5"/>
+          <rect x="19" y="5" width="9" height="7" rx="1.5"/>
+          <rect x="32" y="5" width="9" height="7" rx="1.5"/>
+          <rect x="45" y="5" width="11" height="9" rx="1.5"/>
+        </g>
+      </g>
+
+      <!-- street lamp -->
+      <path d="M560 380 L560 120 Q560 100 540 100 L520 100" stroke="#3b566b" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M498 104 L542 104 L532 118 L508 118 Z" fill="#3b566b"/>
+      <ellipse cx="520" cy="120" rx="14" ry="4" fill="#f2c14e"/>
+      <path d="M506 120 L534 120 L640 380 L380 380 Z" fill="url(#glow)"/>
+
+      <!-- ground and curb -->
+      <rect x="-1400" y="378" width="3400" height="80" fill="#132433"/>
+      <rect x="-1400" y="376" width="3400" height="8" fill="#41606f"/>
+
+      <!-- shelter -->
+      <rect x="248" y="170" width="300" height="14" rx="4" fill="#4f7486"/>
+      <rect x="258" y="184" width="8" height="194" fill="#3b566b"/>
+      <rect x="530" y="184" width="8" height="194" fill="#3b566b"/>
+      <rect x="268" y="190" width="258" height="120" rx="3" fill="url(#glass)" stroke="#6f93a3" stroke-opacity="0.35"/>
+      <!-- timetable on the glass -->
+      <g transform="translate(470 202)">
+        <rect width="44" height="58" rx="3" fill="#e9f0ec" opacity="0.9"/>
+        <g fill="#2f6f62">
+          <rect x="6" y="8" width="32" height="4" rx="2"/>
+          <rect x="6" y="18" width="22" height="3" rx="1.5" opacity="0.6"/>
+          <rect x="6" y="26" width="28" height="3" rx="1.5" opacity="0.6"/>
+          <rect x="6" y="34" width="18" height="3" rx="1.5" opacity="0.6"/>
+          <rect x="6" y="42" width="26" height="3" rx="1.5" opacity="0.6"/>
+        </g>
+      </g>
+
+      <!-- bench -->
+      <rect x="296" y="334" width="210" height="10" rx="3" fill="#8a6a4a"/>
+      <rect x="306" y="344" width="7" height="34" fill="#5d4732"/>
+      <rect x="489" y="344" width="7" height="34" fill="#5d4732"/>
+
+      <!-- coffee cup with steam -->
+      <g transform="translate(348 300)">
+        <path class="steam" d="M8 -2 C 2 -10, 14 -16, 8 -26"/>
+        <path class="steam s2" d="M16 -2 C 10 -10, 22 -16, 16 -26"/>
+        <path class="steam s3" d="M24 -2 C 18 -10, 30 -16, 24 -26"/>
+        <path d="M2 4 L30 4 L27 34 L5 34 Z" fill="#e9f0ec"/>
+        <rect x="0" y="0" width="32" height="6" rx="2" fill="#c9d6d3"/>
+        <rect x="6" y="14" width="20" height="8" rx="1" fill="#2f6f62"/>
+      </g>
+
+      <!-- phone propped on the bench, showing a tiny aquarium -->
+      <g>
+        <rect x="392" y="262" width="50" height="76" rx="9" fill="#0e1a26"/>
+        <rect x="397" y="268" width="40" height="64" rx="5" fill="url(#tank)"/>
+        <g clip-path="url(#screen)">
+          <rect x="397" y="322" width="40" height="10" fill="#cdb68a"/>
+          <path d="M403 322 q2 -14 0 -22 M408 322 q-2 -10 1 -16" stroke="#5fa34a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g class="fish">
+            <!-- a white cloud minnow: bronze body, gold stripe, red-tipped fins -->
+            <path d="M405 296 l-6 -4 v8 z" fill="#d8432b"/>
+            <ellipse cx="413" cy="296" rx="8" ry="3.6" fill="#9c8650"/>
+            <path d="M407 296 h11" stroke="#f2cf6e" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="418" cy="295.2" r="0.9" fill="#0e1a26"/>
+          </g>
+          <circle cx="428" cy="286" r="1.6" fill="none" stroke="#e9f0ec" stroke-width="0.8" opacity="0.8"/>
+          <circle cx="430" cy="279" r="1.1" fill="none" stroke="#e9f0ec" stroke-width="0.8" opacity="0.6"/>
+        </g>
+      </g>
+
+      <!-- the stop sign -->
+      <rect x="168" y="150" width="8" height="228" fill="#7b8f99"/>
+      <g transform="translate(172 128)">
+        <circle r="58" fill="#2f6f62"/>
+        <circle r="50" fill="none" stroke="#e9f0ec" stroke-width="4"/>
+        <text text-anchor="middle" y="-6" font-family="Overpass, Arial, sans-serif" font-weight="800" font-size="20" fill="#ffffff">Quiet</text>
+        <text text-anchor="middle" y="18" font-family="Overpass, Arial, sans-serif" font-weight="800" font-size="20" fill="#ffffff">Stop</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="name-title">
+    <div class="wrap">
+      <h2 id="name-title">Why we're called Quiet Stop Studio</h2>
+      <p class="lede">Every day has small gaps in it. We make games that fit those gaps and then get out of the way.</p>
+
+      <div class="words">
+        <div class="word">
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 6a10 10 0 1 0 5 14A8 8 0 0 1 21 6z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Quiet</h3>
+            <p>Games that don't shout. Nothing chases you, nothing dies while you're busy, and the sound is optional. Haptics carry the feel when the volume is off.</p>
+          </div>
+        </div>
+
+        <div class="word">
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="11" r="7"/>
+              <path d="M16 18v11M11 29h10"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Stop</h3>
+            <p>They're made for the stops in your day. A round takes thirty seconds to a few minutes, and the game pauses the moment you look up, so you never miss your bus.</p>
+          </div>
+        </div>
+
+        <div class="word">
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 5l7 7L12 27H5v-7z"/>
+              <path d="M17 8l7 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Studio</h3>
+            <p>A small studio, not a factory. Each game is made by hand, one at a time, and tuned until it feels right under your thumb.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <h2 id="day-title">A day full of quiet stops</h2>
+      <p class="lede">An ordinary day, with the minutes that usually go nowhere.</p>
+
+      <ol class="route">
+        <li><time datetime="07:42">7:42</time><span class="place">Waiting for the bus</span><span class="mins">4 min</span></li>
+        <li><time datetime="10:15">10:15</time><span class="place">The kettle is on</span><span class="mins">3 min</span></li>
+        <li><time datetime="12:40">12:40</time><span class="place">Lunch queue</span><span class="mins">6 min</span></li>
+        <li><time datetime="15:30">15:30</time><span class="place">Between meetings</span><span class="mins">5 min</span></li>
+        <li><time datetime="18:05">18:05</time><span class="place">Train home</span><span class="mins">14 min</span></li>
+        <li><time datetime="21:30">21:30</time><span class="place">Tea on the sofa</span><span class="mins">8 min</span></li>
+      </ol>
+
+      <p class="route-note">That's <strong>40 minutes</strong> of small stops. Our games are built to fill one of them well, not to take over the whole day.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules-title">
+    <div class="wrap">
+      <h2 id="rules-title">House rules</h2>
+      <p class="lede">Every game from the studio keeps these promises.</p>
+
+      <ul class="rules">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>
+          <div><b>Ready in seconds, done in minutes</b><span>A round fits between one stop and the next.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+          <div><b>Saves every second</b><span>Close it mid-move and pick up exactly where you left off.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l4-7 1 4h4l2-3 1 6h5"/><path d="M4 20h16"/></svg>
+          <div><b>Works offline</b><span>On the subway, on a flight, or anywhere with no signal.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <div><b>One hand is enough</b><span>Plays in portrait with a thumb, and feels right with the sound off.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+          <div><b>No energy meters, no lives</b><span>Play as long or as little as you like.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M4 20h16M9 9l6 4M15 9l-6 4"/></svg>
+          <div><b>No ads during play, no pay-to-skip</b><span>Nothing interrupts a round, and progress is never for sale.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="day" aria-labelledby="shelf-title">
+    <div class="wrap">
+      <h2 id="shelf-title">In the studio</h2>
+      <p class="lede">One game in the workshop and a few more in the sketchbook.</p>
+
+      <ul class="shelf">
+        <li>
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 52 52">
+              <path d="M10 14h32v24a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#2a7fa3"/>
+              <path d="M10 38h32v0a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#cdb68a"/>
+              <path d="M17 26l-5-3v6z" fill="#d8432b"/>
+              <ellipse cx="24" cy="26" rx="7" ry="3.2" fill="#9c8650"/>
+              <path d="M19 26h9" stroke="#f2cf6e" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M36 38q2-10-1-16" stroke="#5fa34a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Tiny Aquarium</h3>
+            <p>A pocket aquarium you keep in balance with a few taps, plus short trips to a pond to net new fish.</p>
+            <span class="status live">In development</span>
+          </div>
+        </li>
+        <li>
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 52 52" fill="none" stroke-linecap="round">
+              <path d="M8 42h36" stroke="#8a6a4a" stroke-width="3"/>
+              <path d="M18 42c0-12 6-14 6-26" stroke="#5fa34a" stroke-width="2.5"/>
+              <path d="M24 22c5-1 8 1 9 5-5 1-8-1-9-5zM24 30c-5-1-8 1-9 5 5 1 8-1 9-5z" fill="#5fa34a"/>
+              <circle cx="36" cy="16" r="4" fill="#f2c14e"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Commute Garden</h3>
+            <p>A garden that grows while you travel: vines on the bus, wildflowers on a walk.</p>
+            <span class="status">In the sketchbook</span>
+          </div>
+        </li>
+        <li>
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 52 52">
+              <path d="M15 10h22l-3 32H18z" fill="#e9f0ec" opacity="0.25"/>
+              <path d="M17.2 28h17.6l-1.3 14H18.5z" fill="#3e66b8"/>
+              <path d="M16.3 20h19.4l-.9 8H17.2z" fill="#f2a33a"/>
+              <path d="M15 10h22l-3 32H18z" fill="none" stroke="#e9f0ec" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Pour Order</h3>
+            <p>A calm pouring puzzle where every glass pours differently.</p>
+            <span class="status">In the sketchbook</span>
+          </div>
+        </li>
+        <li>
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 38L20 14L32 22L40 12L38 38L24 32Z" stroke="#f2c14e" stroke-width="2.5"/>
+              <g fill="#e9f0ec"><circle cx="12" cy="38" r="3"/><circle cx="20" cy="14" r="3"/><circle cx="32" cy="22" r="3"/><circle cx="40" cy="12" r="3"/><circle cx="38" cy="38" r="3"/><circle cx="24" cy="32" r="3"/></g>
+            </svg>
+          </div>
+          <div>
+            <h3>One Line</h3>
+            <p>Trace every thread in a single stroke and stitch a tapestry as you go.</p>
+            <span class="status">In the sketchbook</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Quiet Stop Studio</strong>, small games for in-between moments</span>
+    <span>&copy; 2026 Quiet Stop Studio</span>
+  </div>
+</footer>
+
+</body>
+</html>
