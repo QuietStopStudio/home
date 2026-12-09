@@ -222,6 +222,23 @@
   footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--ink-soft); font-size: 0.95rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
   footer strong { color: var(--ink); font-weight: 800; }
+  
+  .image-card {
+    text-align: center;
+    max-width: 200px; /* Keeps text from stretching wider than the image */
+    margin: 8px;   /* Centers the entire container on the page */
+    background: #fff; color: var(--paper-deep);
+  }
+  .image-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .image-card figcaption {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #555;
+  }
 </style>
 </head>
 <body>
@@ -466,10 +483,10 @@
           <div>
             <h3>Brook & Bowl</h3>
             <p>A pocket aquarium you keep in balance with a few taps, plus short trips to a pond to net new fish.</p>
-              <div>
-               <img src="ios-brook-bowl-qr-code.png" alt="QR code for App Store" width="100" height="100"></img>
-               <p><b>App Store</b></p>
-              </div>
+            <figure class="image-card">
+              <a href="https://apple.co/4jBrWIt" aria-disabled="true"><img src="ios-brook-bowl-qr-code.png" alt="QR code for App Store" width="100" height="100"></img></a>
+              <p>App Store</p>
+            </figure>
           </div>
         </li>
         <li>
